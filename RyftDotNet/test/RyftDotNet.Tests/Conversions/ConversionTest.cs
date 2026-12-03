@@ -18,6 +18,7 @@ namespace RyftDotNet.Tests.Conversions
                 new ConversionBuy(null, "USD", null),
                 null,
                 ConversionStatus.InProgress,
+                ConversionTriggerType.Manual,
                 null,
                 null,
                 null,
@@ -39,12 +40,12 @@ namespace RyftDotNet.Tests.Conversions
                 )),
                 1.247m,
                 ConversionStatus.Settled,
+                ConversionTriggerType.Manual,
                 "FX conversion",
                 "2024-03-15",
                 1470989600L,
                 new ConversionCreatedBy("ac_b83f2653-06d7-44a9-a548-5825e8186004", "Test Account"),
-                1470989538L,
-                ConversionTriggerType.Manual
+                1470989538L
             ));
         }
     }

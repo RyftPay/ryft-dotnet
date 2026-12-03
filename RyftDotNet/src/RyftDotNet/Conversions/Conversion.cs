@@ -21,7 +21,7 @@ namespace RyftDotNet.Conversions
         public ConversionStatus Status { get; }
 
         [property: JsonPropertyName("triggerType")]
-        public ConversionTriggerType? TriggerType { get; }
+        public ConversionTriggerType TriggerType { get; }
 
         [property: JsonPropertyName("reason")]
         public string? Reason { get; }
@@ -44,24 +44,24 @@ namespace RyftDotNet.Conversions
             ConversionBuy buy,
             decimal? rate,
             ConversionStatus status,
+            ConversionTriggerType triggerType,
             string? reason,
             string? estimatedSettlementDate,
             long? settledTimestamp,
             ConversionCreatedBy? createdBy,
-            long createdTimestamp,
-            ConversionTriggerType? triggerType = null)
+            long createdTimestamp)
         {
             Id = id;
             Sell = sell;
             Buy = buy;
             Rate = rate;
             Status = status;
+            TriggerType = triggerType;
             Reason = reason;
             EstimatedSettlementDate = estimatedSettlementDate;
             SettledTimestamp = settledTimestamp;
             CreatedBy = createdBy;
             CreatedTimestamp = createdTimestamp;
-            TriggerType = triggerType;
         }
 
         public bool Equals(Conversion? other) =>
@@ -70,12 +70,12 @@ namespace RyftDotNet.Conversions
                 && Buy.Equals(other.Buy)
                 && Rate == other.Rate
                 && Status == other.Status
+                && TriggerType == other.TriggerType
                 && Reason == other.Reason
                 && EstimatedSettlementDate == other.EstimatedSettlementDate
                 && SettledTimestamp == other.SettledTimestamp
                 && Equals(CreatedBy, other.CreatedBy)
-                && CreatedTimestamp == other.CreatedTimestamp
-                && Equals(TriggerType, other.TriggerType));
+                && CreatedTimestamp == other.CreatedTimestamp);
 
         public override bool Equals(object? obj) =>
             ReferenceEquals(this, obj) || obj is Conversion other && Equals(other);
@@ -88,12 +88,12 @@ namespace RyftDotNet.Conversions
             hashCode.Add(Buy);
             hashCode.Add(Rate);
             hashCode.Add(Status);
+            hashCode.Add(TriggerType);
             hashCode.Add(Reason);
             hashCode.Add(EstimatedSettlementDate);
             hashCode.Add(SettledTimestamp);
             hashCode.Add(CreatedBy);
             hashCode.Add(CreatedTimestamp);
-            hashCode.Add(TriggerType);
             return hashCode.ToHashCode();
         }
     }

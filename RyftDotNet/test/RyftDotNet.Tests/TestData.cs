@@ -72,6 +72,7 @@ namespace RyftDotNet.Tests
             new ConversionBuy(1247L, "USD", null),
             1.247m,
             ConversionStatus.InProgress,
+            ConversionTriggerType.Manual,
             null,
             null,
             null,

@@ -4,7 +4,7 @@
 
 This release includes the following:
  - Adds `Default` to `PayoutMethod`, `CreatePayoutMethodRequest` and `UpdatePayoutMethodRequest`, for nominating the payout method that funds are automatically converted into. Only `true` is accepted; nominating a different payout method replaces the existing default
- - Adds `TriggerType` and `ConversionTriggerType` (`Manual` or `Automatic`) to `Conversion`, to distinguish conversions created automatically by Ryft from those requested manually. `Reason` and `CreatedBy` are null for automatic conversions
+ - Adds `TriggerType` and `ConversionTriggerType` (`Manual` or `Automatic`) to `Conversion`, to distinguish conversions created automatically by Ryft from those requested manually. `Reason` and `CreatedBy` are null for automatic conversions. `triggerType` is a new required parameter on the `Conversion` constructor, after `status`
 
 ## 1.9.0
 
