@@ -8,5 +8,6 @@
     "currency": "USD"
   },
   "status": "InProgress",
+  "triggerType": "Manual",
   "createdTimestamp": 1470989538
 }

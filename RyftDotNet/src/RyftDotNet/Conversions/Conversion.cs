@@ -20,6 +20,9 @@ namespace RyftDotNet.Conversions
         [property: JsonPropertyName("status")]
         public ConversionStatus Status { get; }
 
+        [property: JsonPropertyName("triggerType")]
+        public ConversionTriggerType TriggerType { get; }
+
         [property: JsonPropertyName("reason")]
         public string? Reason { get; }
 
@@ -41,6 +44,7 @@ namespace RyftDotNet.Conversions
             ConversionBuy buy,
             decimal? rate,
             ConversionStatus status,
+            ConversionTriggerType triggerType,
             string? reason,
             string? estimatedSettlementDate,
             long? settledTimestamp,
@@ -52,6 +56,7 @@ namespace RyftDotNet.Conversions
             Buy = buy;
             Rate = rate;
             Status = status;
+            TriggerType = triggerType;
             Reason = reason;
             EstimatedSettlementDate = estimatedSettlementDate;
             SettledTimestamp = settledTimestamp;
@@ -65,6 +70,7 @@ namespace RyftDotNet.Conversions
                 && Buy.Equals(other.Buy)
                 && Rate == other.Rate
                 && Status == other.Status
+                && TriggerType == other.TriggerType
                 && Reason == other.Reason
                 && EstimatedSettlementDate == other.EstimatedSettlementDate
                 && SettledTimestamp == other.SettledTimestamp
@@ -82,6 +88,7 @@ namespace RyftDotNet.Conversions
             hashCode.Add(Buy);
             hashCode.Add(Rate);
             hashCode.Add(Status);
+            hashCode.Add(TriggerType);
             hashCode.Add(Reason);
             hashCode.Add(EstimatedSettlementDate);
             hashCode.Add(SettledTimestamp);
